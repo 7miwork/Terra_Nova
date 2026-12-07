@@ -17,7 +17,7 @@ Bedienung (auch im Hilfe-Overlay mit Taste H):
     * Minimieren — Klick auf den Knopf "–" in der Titelzeile. Dann bleibt
                    nur die Titelzeile stehen (der Knopf wird zu "+").
     * Schliessen — Klick auf "×" blendet das Fenster aus; die Taste holt es zurueck.
-    * Tasten     — S = Verteidigung, C = Bauinfo, I = Uebersicht, O = Ziel,
+    * Tasten     — V = Verteidigung, C = Bauinfo, I = Uebersicht, O = Ziel,
                    L = Layout zuruecksetzen (alle Fenster wieder an ihren Platz).
 
 Wie ein Panel gezeichnet wird:

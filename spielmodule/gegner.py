@@ -488,11 +488,10 @@ def banner_ist_sichtbar():
 def panel_zeichnen(ressourcen_dict, liste_gebaeude, regelwerk=None):
     """Zeigt das Verteidigungs-Panel als schwebendes Fenster.
 
-    Das Fenster laesst sich an der Titelzeile mit der Maus verschieben,
-    ueber den Knopf "-" (oder die Taste S) minimieren und mit "X"
-    ausblenden. In Regelwerken OHNE Gegner bleibt es weg — dort gibt es
-    nichts zu verteidigen. Gezeichnet wird pro Frame; die Spiellogik
-    steckt weiterhin nur in gegner_tick().
+    Das Fenster laesst sich an der Titelzeile verschieben, mit "-"
+    minimieren, mit "X" ausblenden und mit Taste V ein- oder ausblenden.
+    In Regelwerken ohne Gegner bleibt es weg. Gezeichnet wird pro Frame;
+    die Spiellogik steckt weiterhin nur in gegner_tick().
     """
     if _fenster is None:
         return
@@ -530,7 +529,7 @@ def panel_zeichnen(ressourcen_dict, liste_gebaeude, regelwerk=None):
             _fenster.blit(_font(18).render(text, True, farbe), (x0, y))
             y += zeilen_hoehe
 
-    panel.zeichnen("verteidigung", "Verteidigung  [S]", fenster_breite,
+    panel.zeichnen("verteidigung", "Verteidigung  [V]", fenster_breite,
                    inhalt_hoehe, inhalt,
                    standard_x=(_fenster.get_width() - fenster_breite - 12),
                    standard_y=92,

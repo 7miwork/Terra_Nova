@@ -24,9 +24,9 @@ Effizienz
     beim Bauen, beim Abreissen, beim Laden und beim neuen Spiel. Nicht in
     jedem Frame - deshalb bleibt das Spiel fluessig.
 
-Tasten und Einstellungen
-    V  — Logistik-Ansicht ein-/ausschalten (Netz gruen, stillstehende
-         Gebaeude rot markiert).
+Ansicht und Einstellungen
+    ansicht_umschalten() — Logistik-Ansicht ein-/ausschalten (Netz gruen,
+                           stillstehende Gebaeude rot markiert).
     LOGISTIK_AKTIV — Schalter fuer Tests oder fuer ein Spiel ohne Strassen.
     BRAUCHT_STRASSENANBINDUNG — Ausnahmeliste: Typ-Index → True/False.
 
@@ -86,7 +86,7 @@ BRAUCHT_STRASSENANBINDUNG[19] = False            # Der Park braucht keine Strass
 _fenster = None            # Pygame-Fenster fuer die Logistik-Ansicht
 _netz_kacheln = set()      # alle Strassenkacheln, die am Netz haengen
 _aktualisierungen = 0      # Zaehler: wie oft wurde das Netz neu berechnet?
-_ansicht_aktiv = False     # Ist die Logistik-Ansicht (Taste V) eingeschaltet?
+_ansicht_aktiv = False     # Ist die Logistik-Ansicht eingeschaltet?
 
 
 def initialisieren(fenster_obj):
@@ -272,7 +272,7 @@ def aktualisierungen():
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# BLOCK 4: LOGISTIK-ANSICHT (Taste V)
+# BLOCK 4: LOGISTIK-ANSICHT
 # ═════════════════════════════════════════════════════════════════════════════
 
 def ansicht_umschalten():

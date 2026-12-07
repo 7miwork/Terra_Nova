@@ -47,8 +47,7 @@ Hauptmenü lesen den Namen von dort.
 | ESC | Pause (S = speichern, I = Missionen, A = Achievements) |
 | L | Spielstand laden (im Hauptmenü) |
 | R | Spielregeln wählen (im Hauptmenü) |
-| V | Logistik-Ansicht ein-/ausblenden |
-| S / C / I / O | Fenster: Verteidigung / Bauinfo / Übersicht / Ziel |
+| V / C / I / O | Fenster: Verteidigung / Bauinfo / Übersicht / Ziel |
 | L | Fenster-Layout zurücksetzen |
 | Maus | Fenster an Titelzeile ziehen; – minimiert, X blendet aus |
 | Linksklick | bauen / terraformen |
@@ -206,7 +205,7 @@ Die Spielwelt ist groß (wirkt endlos beim Scrollen), aber das **bebaubare Feld 
 Vier Fenster — **Übersicht**, **Verteidigung**, **Ziel**, **Bauinfo** — frei
 verschiebbar (an Titelzeile ziehen, – minimiert, X blendet aus).
 
-Tasten: **S** Verteidigung, **C** Bauinfo, **I** Übersicht, **O** Ziel,
+Tasten: **V** Verteidigung, **C** Bauinfo, **I** Übersicht, **O** Ziel,
 **L** Layout zurücksetzen. Klicks in Fenster werden nicht an die Karte
 weitergegeben.
 
@@ -313,10 +312,11 @@ Umsetzungsvorschlag und ein passender Test.
 
 **Datei:** `Hausaufgaben/Optimierungsliste.md`
 
-Die Schüler testen das neue Iso-Culling mit `python tests/test_boden.py` und
-können weitere Optimierungsideen für Terrain und Gebäude untersuchen. Die
-Kartenzeichnung prüft nun nur Kandidaten im sichtbaren Rasterbereich; der Test
-kontrolliert, dass dabei keine sichtbaren Kacheln verloren gehen.
+Die Schüler testen das Iso-Culling und den 2D-Bildcache mit
+`python tests/test_boden.py`. Die Kartenzeichnung prüft nur Kandidaten im
+sichtbaren Rasterbereich; skalierte 2D-Bodenbilder werden je Bodentyp und
+Kachelgröße wiederverwendet. Der Test kontrolliert sichtbare Kacheln und
+zählt, dass Folgeframes keine unnötigen Skalierungen auslösen.
 
 ---
 

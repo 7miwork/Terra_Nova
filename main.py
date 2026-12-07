@@ -1830,15 +1830,6 @@ def ereignisse_verarbeiten():
                 hud.meldung_anzeigen(
                     "Musik " + ("eingeschaltet" if an else "ausgeschaltet") + ".")
                 continue
-            # ── Fortgeschrittener Kurs: V zeigt das Strassennetz ──────
-            # Gruene Kacheln = Netz an der Basis, rote Rahmen = Gebaeude
-            # ohne Anbindung. Die Ansicht aendert keine Spielregeln.
-            if ereignis.key == pygame.K_v:
-                sichtbar = logistik.ansicht_umschalten()
-                hud.meldung_anzeigen(
-                    "Logistik-Ansicht " +
-                    ("eingeschaltet" if sichtbar else "ausgeschaltet") + ".")
-                continue
             if ereignis.key == pygame.K_m:
                 _missionenmenue_ziel = "spiel"
                 spiel_status = "missionen"
@@ -2492,7 +2483,6 @@ def hilfe_zeichnen():
         "P / ESC      — Pausenmenü öffnen bzw. schließen",
         "O            — Zielfenster ein-/ausblenden; X bzw. Klick öffnet/schließt es",
         "N            — Musik an-/ausschalten",
-        "V            — Logistik-Ansicht (Strassennetz) ein-/ausblenden",
         "S            — Im Pausenmenü den Spielstand speichern",
         "L            — Im Hauptmenü den Spielstand laden",
         "E            — Einstellungen im Hauptmenü und in der Pause",
@@ -2510,7 +2500,7 @@ def hilfe_zeichnen():
         "WASD         — Kamera scrollen; Pfeil links/rechts = Auswahl",
         "B            — Springe zur Basis",
         "Leertaste    — Pause / Start; + / - = Geschwindigkeit",
-        "S            — Verteidigungs-Fenster ein-/ausblenden",
+        "V            — Verteidigungs-Fenster ein-/ausblenden",
         "C            — Bauinfo-Fenster ein-/ausblenden",
         "I            — Uebersicht-Fenster ein/aus (Pause: Missionen)",
         "L            — Fenster-Layout zurücksetzen",

@@ -76,7 +76,11 @@ def menu_zeichnen(gebaeude_typen, gebaeude_wirtschaft, ressourcen_dict=None,
     _fenster.blit(overlay, (0, 0))
     gross = pygame.font.Font(None, 32)
     klein = pygame.font.Font(None, 16)
-    _fenster.blit(gross.render("BAUMENÜ  (TAB schließt)", True, (255, 255, 255)), (24, 14))
+    _fenster.blit(
+        gross.render(
+            "BAUMENÜ  (TAB schließt, TAB öffnet erneut)",
+            True, (255, 255, 255)),
+        (24, 14))
     _fenster.blit(klein.render("Ziffer = Kategorie | Pfeile/Mausrad = innerhalb der Kategorie | Bildvorschau links", True, (180, 190, 205)), (24, 42))
 
     zeilen = _zeilen(gebaeude_typen, gebaeude_kategorien)

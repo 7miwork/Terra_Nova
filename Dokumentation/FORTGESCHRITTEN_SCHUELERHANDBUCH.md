@@ -131,7 +131,7 @@ Fenster:
 | Ausblenden | Knopf **X**; die Taste des Fensters holt es zurück |
 | Anordnen | **L** setzt alle Fenster auf die Standardpositionen |
 
-Fenster und Tasten: `Übersicht (I)`, `Verteidigung (S)`, `Ziel (O)`,
+Fenster und Tasten: `Übersicht (I)`, `Verteidigung (V)`, `Ziel (O)`,
 `Bauinfo (C)`.
 
 Beim Zeichnen ruft jedes Modul nur eine Funktion auf:

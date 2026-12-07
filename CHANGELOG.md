@@ -2,6 +2,21 @@
 
 Alle Änderungen sind nach Datum geordnet.
 
+## 08.12.2026 — Tastenhinweise und Baumenü-Toggle korrigiert
+
+| # | Datum | Was | Datei |
+|---|-------|-----|-------|
+| 1 | 08.12.2026 | Verteidigungs-Taste in Fenster, Hilfe und aktuellen Handbüchern auf V vereinheitlicht; unerreichbare doppelte Logistik-V-Zuordnung entfernt | `main.py`, `spielmodule/gegner.py`, `spielmodule/logistik.py`, `spielmodule/panel.py`, `Dokumentation/*.md` |
+| 2 | 08.12.2026 | Baumenü-Hinweis nennt TAB ausdrücklich zum Schließen und Wiederöffnen; Öffnen/Schließen getestet | `spielmodule/menu.py`, `tests/test_fortgeschritten_panels.py` |
+
+## 08.12.2026 — 2D-Terrainbilder zwischenspeichern
+
+| # | Datum | Was | Datei |
+|---|-------|-----|-------|
+| 1 | 08.12.2026 | Skalierte 2D-Bodenbilder pro Bodentyp und Kachelgröße cachen | `spielmodule/boden.py` |
+| 2 | 08.12.2026 | Test prüft einmalige Skalierung je Schlüssel und Wiederverwendung in Folgeframes | `tests/test_boden.py` |
+| 3 | 08.12.2026 | Optimierungsliste um den Bildcache und eine passende Prüffrage ergänzt | `Hausaufgaben/Optimierungsliste.md` |
+
 ## 07.12.2026 — Iso-Terrain auf sichtbare Kacheln begrenzen
 
 | # | Datum | Was | Datei |

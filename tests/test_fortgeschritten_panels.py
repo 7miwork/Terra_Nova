@@ -8,7 +8,8 @@ Geprueft wird genau das, was auf dem Screenshot schiefging:
     5. "X" blendet aus, Taste O holt das Zielfenster zurueck.
     6. Ein Klick IN ein Fenster wird verbraucht (man baut nicht darunter).
     7. V/C/I blenden Fenster ein/aus, L stellt die Anordnung zurueck.
-    8. Die Ressourcenleiste schreibt keinen Text in die Nachbarspalte.
+    8. TAB schliesst und oeffnet das Baumenue wieder.
+    9. Die Ressourcenleiste schreibt keinen Text in die Nachbarspalte.
 """
 import os
 import sys
@@ -152,7 +153,14 @@ assert main.ereignisse_verarbeiten()
 assert panel.position("uebersicht") == (14, hud.HUD_HOEHE + 8)
 assert not panel.ist_minimiert("bauinfo"), "L klappt alle Fenster auf"
 
-# ── 9. Ressourcenleiste: kein Text in der Nachbarspalte, nichts am Rand ────
+# ── 9. TAB schliesst und oeffnet das Baumenue wieder ───────────────────────
+assert not main.menu.menu_ist_offen()
+for erwartet_offen in (True, False, True, False):
+    pygame.event.post(taste(pygame.K_TAB))
+    assert main.ereignisse_verarbeiten()
+    assert main.menu.menu_ist_offen() is erwartet_offen
+
+# ── 10. Ressourcenleiste: kein Text in der Nachbarspalte, nichts am Rand ──
 main.ressourcen_dict.update({
     "gold": 480, "energie": 92, "holz": 173, "stein": 210, "bevoelkerung": 24,
     "nahrung": 190, "forschung": 35, "kohle": 60, "eisen": 40, "roboter": 3,

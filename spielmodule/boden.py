@@ -24,6 +24,7 @@ _kachel_groesse = 48
 _bilder = {}
 _bilder_geladen = False
 _iso_cache = {}
+_2d_cache = {}
 
 
 def initialisieren(fenster_obj, kachel_groesse=48):
@@ -63,6 +64,20 @@ def _uebergangs_farbe(typ_index):
     if farbe is None:
         return None
     return _farbe_mischen(farbe, 0.18)
+
+
+def _2d_bild(typ_index):
+    """Liefert das passend skalierte und gecachte 2D-Bodenbild."""
+    cache_schluessel = (typ_index, _kachel_groesse)
+    if cache_schluessel in _2d_cache:
+        return _2d_cache[cache_schluessel]
+    bild = _bilder.get(typ_index)
+    if bild is None:
+        return None
+    bild_klein = pygame.transform.scale(
+        bild, (_kachel_groesse + 2, _kachel_groesse + 2))
+    _2d_cache[cache_schluessel] = bild_klein
+    return bild_klein
 
 
 def _iso_bild(typ_index, nachbarn=None):
@@ -141,15 +156,14 @@ def _2d_zeichnen(karten_daten, gitter_an, erste_spalte, letzte_spalte,
             pixel_x = spalte * _kachel_groesse - kamera_x
             rect = pygame.Rect(
                 pixel_x, pixel_y, _kachel_groesse, _kachel_groesse)
-            bild = _bilder.get(karten_daten[zeile][spalte])
-            if bild is not None:
-                bild_klein = pygame.transform.scale(
-                    bild, (_kachel_groesse + 2, _kachel_groesse + 2))
+            typ_index = karten_daten[zeile][spalte]
+            bild_klein = _2d_bild(typ_index)
+            if bild_klein is not None:
                 _fenster.blit(bild_klein, (pixel_x - 1, pixel_y - 1))
             else:
                 pygame.draw.rect(
                     _fenster,
-                    BODEN_FARBEN[karten_daten[zeile][spalte]],
+                    BODEN_FARBEN[typ_index],
                     rect)
             if gitter_an:
                 pygame.draw.rect(_fenster, FARBE_GITTER, rect, 1)

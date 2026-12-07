@@ -39,6 +39,44 @@ boden.karte_zeichnen(
 boden.karte_zeichnen(
     karte, False, False, 4, 2, 0, 82, 320, 200)
 
+# Jedes 2D-Bodenbild wird nur einmal pro Bodentyp und Kachelgroesse skaliert.
+alte_scale = pygame.transform.scale
+alter_cache = dict(boden._2d_cache)
+alte_kachel_groesse = boden._kachel_groesse
+skalierungen = []
+
+
+def scale_mit_zaehler(bild, groesse):
+    skalierungen.append((bild, groesse))
+    return alte_scale(bild, groesse)
+
+
+try:
+    pygame.transform.scale = scale_mit_zaehler
+    boden._2d_cache.clear()
+    boden.karte_zeichnen(
+        karte, False, False, 4, 2, 0, 0, 320, 200)
+    assert len(skalierungen) == len(boden._bilder) == 4
+    boden.karte_zeichnen(
+        karte, False, False, 4, 2, 0, 0, 320, 200)
+    assert len(skalierungen) == 4
+    assert all(groesse == (50, 50) for _, groesse in skalierungen)
+
+    boden.initialisieren(fenster, 32)
+    boden.karte_zeichnen(
+        karte, False, False, 4, 2, 0, 0, 320, 200)
+    assert len(skalierungen) == 8
+    assert all(groesse == (34, 34) for _, groesse in skalierungen[4:])
+    boden.karte_zeichnen(
+        karte, False, False, 4, 2, 0, 0, 320, 200)
+    assert len(skalierungen) == 8
+    print("2D-Bildcache: 4 Bodentypen je Kachelgroesse einmal skaliert")
+finally:
+    pygame.transform.scale = alte_scale
+    boden._2d_cache.clear()
+    boden._2d_cache.update(alter_cache)
+    boden.initialisieren(fenster, alte_kachel_groesse)
+
 # Das Culling darf keine sichtbare Kachel auslassen und soll deutlich
 # weniger Rasterfelder pruefen als ein vollstaendiger Karten-Durchlauf.
 test_karte = [[1 for _ in range(60)] for _ in range(40)]

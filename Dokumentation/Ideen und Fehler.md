@@ -117,7 +117,7 @@ Die Überlappungen aus dem Screenshot sind behoben:
 
 - **`panel.py` (neu):** Alle Info-Kästen sind schwebende Fenster — an der
   Titelzeile verschiebbar, mit **–** minimierbar, mit **X** ausblendbar,
-  immer im Bild geklemmt. Tasten: **S** Verteidigung, **C** Bauinfo,
+  immer im Bild geklemmt. Tasten: **V** Verteidigung, **C** Bauinfo,
   **I** Übersicht, **O** Ziel, **L** Layout zurücksetzen.
 - **Ressourcenleiste:** berechnet Spalten und Schriftgröße selbst
   (`hud.ressourcen_leiste_layout`). Vorher: feste 162-Pixel-Spalten, dadurch
