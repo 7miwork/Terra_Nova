@@ -288,7 +288,23 @@ oder den Block über ein kleines Python-Skript mit `\\r?\\n`-Mustern ersetzen.
 
 ## 16. Hausaufgaben (Aktuell & Vergangene)
 
-### Aktuelle Hausaufgabe (24.11.2026)
+### Kommendes Ferienprojekt (08.12.2026)
+
+**Datei:** `Hausaufgaben/Ferienprojekt_2026.md`
+**Abgabe:** am ersten Unterrichtstermin nach den Ferien
+**Thema:** Ein selbst gewähltes Terra-Nova-Mini-Update
+
+Die Schülerinnen und Schüler wählen eine eigene, kleine Änderung, lassen den
+Umfang in der nächsten Stunde freigeben, setzen sie in den Ferien um und
+präsentieren sie mit passenden Tests. Allein- oder Zweierarbeit ist möglich.
+Zusätzlich ergänzt David `Dokumentation/Handbuch David.md` und Julian
+`Dokumentation/Handbuch Julian.md` jeweils um ein verständliches Kapitel zu
+ihrem Projekt. Das gemeinsame Endprodukt `Dokumentation/Handbuch.md` wird
+später zusammen mit der Lehrkraft ergänzt.
+
+---
+
+### Vorherige Hausaufgabe (24.11.2026)
 
 **Datei:** `Hausaufgaben/24112026.md`
 **Abgabe:** beim nächsten Unterrichtstermin

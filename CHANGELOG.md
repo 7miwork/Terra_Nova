@@ -2,6 +2,14 @@
 
 Alle Änderungen sind nach Datum geordnet.
 
+## 08.12.2026 — Ferienprojekt vorbereitet
+
+| # | Datum | Was | Datei |
+|---|-------|-----|-------|
+| 1 | 08.12.2026 | Ferienprojekt mit selbst gewähltem Mini-Update, Freigabe, Umsetzung und Tests erstellt | `Hausaufgaben/Ferienprojekt_2026.md` |
+| 2 | 08.12.2026 | Ferienprojekt um Aufgabe 4 zum Ausfüllen der getrennten Schüler-Handbücher erweitert; gemeinsame `Handbuch.md` bleibt Endprodukt | `Hausaufgaben/Ferienprojekt_2026.md`, `Dokumentation/Handbuch David.md`, `Dokumentation/Handbuch Julian.md`, `Dokumentation/Handbuch.md` |
+| 3 | 08.12.2026 | Handbuch um Ferienprojekt, Schüler-Handbücher und gemeinsames Endprodukt ergänzt | `Dokumentation/Handbuch Mike.md` |
+
 ## 08.12.2026 — Tastenhinweise und Baumenü-Toggle korrigiert
 
 | # | Datum | Was | Datei |
