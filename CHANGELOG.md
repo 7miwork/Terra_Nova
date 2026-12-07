@@ -2,6 +2,14 @@
 
 Alle Änderungen sind nach Datum geordnet.
 
+## 07.12.2026 — Iso-Terrain auf sichtbare Kacheln begrenzen
+
+| # | Datum | Was | Datei |
+|---|-------|-----|-------|
+| 1 | 07.12.2026 | Iso-Bodenzeichnung nutzt den berechneten sichtbaren Rasterbereich statt die ganze Karte zu prüfen | `spielmodule/boden.py`, `spielmodule/iso.py` |
+| 2 | 07.12.2026 | Culling-Test vergleicht geprüfte Kandidaten mit sichtbaren Kacheln an mehreren Kamerapositionen | `tests/test_boden.py` |
+| 3 | 07.12.2026 | Schüler-Optimierungsliste mit Testanleitung und weiteren Ideen erstellt | `Hausaufgaben/Optimierungsliste.md` |
+
 ## 23.11.2026 — Projektstruktur aufgeräumt
 
 | # | Datum | Was | Datei |

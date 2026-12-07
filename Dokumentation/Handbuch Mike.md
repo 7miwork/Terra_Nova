@@ -309,6 +309,15 @@ Die Schüler untersuchen reale Stellen wie `spielmodule/boden.py`,
 programmmieren oder Dateien ändern. Gefordert sind Messidee, Begründung,
 Umsetzungsvorschlag und ein passender Test.
 
+### Zusatzblatt: Optimierungsliste (07.12.2026)
+
+**Datei:** `Hausaufgaben/Optimierungsliste.md`
+
+Die Schüler testen das neue Iso-Culling mit `python tests/test_boden.py` und
+können weitere Optimierungsideen für Terrain und Gebäude untersuchen. Die
+Kartenzeichnung prüft nun nur Kandidaten im sichtbaren Rasterbereich; der Test
+kontrolliert, dass dabei keine sichtbaren Kacheln verloren gehen.
+
 ---
 
 ### Vergangene Hausaufgabe (17.11.2026)

@@ -161,9 +161,14 @@ def _iso_zeichnen(karten_daten, gitter_an, welt_breite, welt_hoehe,
     if _fenster is None:
         _fenster = pygame.display.get_surface()
     bilder_laden()
+    # Nur Kacheln im sichtbaren Rasterbereich pruefen, nicht die ganze Karte.
+    erste_spalte, letzte_spalte, erste_zeile, letzte_zeile = (
+        iso.sichtbarer_bereich(
+            kamera_x, kamera_y, bild_breite, bild_hoehe,
+            welt_breite, welt_hoehe))
     kacheln = []
-    for zeile in range(welt_hoehe):
-        for spalte in range(welt_breite):
+    for zeile in range(erste_zeile, letzte_zeile):
+        for spalte in range(erste_spalte, letzte_spalte):
             ecke_x, ecke_y = iso.raster_zu_welt(spalte, zeile)
             bild_x = ecke_x - kamera_x
             bild_y = ecke_y - kamera_y
