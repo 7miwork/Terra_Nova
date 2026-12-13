@@ -74,6 +74,11 @@ Dein Update soll:
 - keine anderen wichtigen Funktionen unbeabsichtigt beschädigen,
 - bei Bedarf eine eigene Grafik oder andere benötigte Datei enthalten.
 
+Die Kommentare mit „Ferienprojekt-Hilfe“ in `main.py`,
+`spielmodule/gebaeude.py`, `spielmodule/ressourcen.py` und `tests/check.py`
+zeigen Beispiele für Erweiterungspunkte. Sie sind Orientierung, keine
+vorgegebene Projektidee: Du darfst einen anderen Teil des Spiels wählen.
+
 Wenn deine Idee während der Umsetzung deutlich größer wird, stoppe und
 besprich eine kleinere Variante.
 

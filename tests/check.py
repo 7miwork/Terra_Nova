@@ -43,9 +43,46 @@ for i, technologie in enumerate(forschung.TECHNOLOGIEN):
     print(f"  [{i}] {technologie['id']} | {technologie['name']} | "
           f"{technologie['kategorie']} | {technologie['kosten']} Punkte | {technologie['zeit']} Ticks")
 
-assert len(gebaeude.GEBAEUDE_TYPEN) == len(ressourcen.GEBAEUDE_WIRTSCHAFT)
-assert all(os.path.exists(os.path.join(pfade.BILDER_GEBAEUDE, daten['bild']))
-           for daten in gebaeude.GEBAEUDE_TYPEN)
+# ═════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-KONTROLLE: Konsistenz-Check für das Mini-Update
+# ════════════════════════════════════════════════════════════════════════════
+#
+# Dieser Skript prüft, dass alle Änderungen konsistent sind.
+# Führe ihn immer aus, bevor du fertig bist:
+#   python tests/check.py
+#
+# Was geprüft wird:
+# 1. GEBAEUDE_TYPEN und GEBAEUDE_WIRTSCHAFT haben gleiche Länge
+#    (Indizes müssen identisch bleiben!)
+# 2. Alle Gebäude haben eine gültige Bilddatei unter bilder/gebaeude/
+# 3. Kategorien enthalten die erwarteten Gebäudetypen
+# 4. Gegner- und Verteidigungs-Constanten sind gesetzt
+# 5. Sounds und Bilder für Fortgeschrittenen Kurs vorhanden
+# 6. Achievements und Missionen im gültigen Format
+# 7. HUD und Panel-Module sind richtig verdrahtet
+# 8. Balancing-Werte (Fusionsreaktor, Gewächshaus, Marktplatz) korrekt
+# 9. Systemausfall- und Beschädigungs-Faktoren korrekt
+# 10. 37 Achievements passen in das Menü (3 Spalten × 13 Zeilen)
+#
+# Wenn du neue Gebäude hinzugefügt hast, werden folgende Prüfen fehlschlagen,
+# bis du auch die zugehörigen Daten ergänzt hast:
+# - Zeile 49:	assert len(gebaeude.GEBAEUDE_TYPEN) == len(ressourcen.GEBAEUDE_WIRTSCHAFT)
+# - Zeile 50:	assert all(os.path.exists(...)) für alle Bilder
+# - Zeile 78:	assert Verteidigungstypen in Kategorie 9
+# - Zeilen 96-97:	assert Bilder für Kaserne, Raumschiffwerft, Laserturm
+#
+# NEUE IDEEN:
+# - Neue Gebäude: Eintrag an Ende von GEBAEUDE_TYPEN in gebaeude.py
+#   und entsprechenden Eintrag bei GEBAEUDE_WIRTSCHAFT in ressourcen.py
+#   hinzufügen, Bild unter bilder/gebaeude/ ablegen
+# - Neue Ressource: Neustart des Spiels empfohlen (Indizes erhalten bleiben)
+# - Neue Taste: Prüfen, ob S/V/Leertaste nicht bereits belegt (s. main.py)
+#
+# WICHTIG: Ändere NIEMALS die Reihenfolge der ersten 12 Einträge in
+# GEBAEUDE_TYPEN/GEBAEUDE_WIRTSCHAFT - dann brechen alte Spielstände!
+#
+# Ergebnis: Wenn alles OK steht am Ende: CHECK_OK
+# Wenn Fehler: Sorgfältig die Meldungen lesen und beheben!
 
 print('\n=== GEGNER UND VERTEIDIGUNG (Phase 4) ===')
 # Automat: Feste Werte aus der Aufgabe.

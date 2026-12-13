@@ -302,6 +302,11 @@ Zusätzlich ergänzt David `Dokumentation/Handbuch David.md` und Julian
 ihrem Projekt. Das gemeinsame Endprodukt `Dokumentation/Handbuch.md` wird
 später zusammen mit der Lehrkraft ergänzt.
 
+Für den Projektstart zeigen „Ferienprojekt-Hilfe“-Kommentare in `main.py`,
+`spielmodule/gebaeude.py`, `spielmodule/ressourcen.py` und `tests/check.py`
+Beispiele für Erweiterungspunkte und passende erste Prüfungen. Die Kommentare
+geben keine Projektidee vor; die Auswahl und Planung bleibt bei den Schülern.
+
 ---
 
 ### Vorherige Hausaufgabe (24.11.2026)

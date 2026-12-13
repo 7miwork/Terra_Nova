@@ -7,10 +7,97 @@ import pfade
 import pygame
 import iso           # Isometrische Ansicht: Rauten und Sortierung (Schritt 4)
 import forschung
+import math          # Für Regenbogen-Farben (Easter Egg)
 
 
-# Jedes Gebäude besitzt ein Bild. Die beiden Größenwerte werden für große
-# Gebäude verwendet; normale Gebäude bleiben 1x1 Kachel groß.
+# ══════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-EASTER-EGG: Versteckte Funktionen für entdeckungsfreudige Schüler
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# Aktivieren mit True, deaktivieren mit False.
+# Wenn deaktiviert, haben diese Flags keinerlei Einfluss auf den Spielablauf.
+# Schüler, die den Code durchstöbern, können diese Funktionen entdecken und
+# ausprobieren!
+#
+# 1. Regenbogen-Gebäude: Alle Gebäude wechseln ständig ihre Farbe.
+EASTER_EGG_RAINBOW_BUILDINGS = False
+#
+# 2. Kopfüber-Ansicht: Alle Gebäude-Bilder werden auf den Kopf gestellt.
+EASTER_EGG_UPSIDE_DOWN = False
+#
+# ══════════════════════════════════════════════════════════════════════════════
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-HILFE: Neue Gebäude hinzufügen
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# Wenn du ein neues Gebäude hinzufügen willst, lies die Aufgabenbeschreibung
+# in Hausaufgaben/Ferienprojekt_2026.md dir zuerst durch!
+#
+# Vorgehensweise (WICHTIG: Index-Reihenfolge beachten!):
+# 1. Unten an GEBAEUDE_TYPEN Liste anhaengen (Index muss frei sein!)
+#    Format: {"name": "DeinName", "bild": "dein_bild.png", "farbe": (R,G,B),
+#             "kuerzel": "Buchstabe", "taste": "Ziffer", "breite": Spalten,
+#             "hoehe": Zeilen}
+#
+# 2. Passenden Eintrag in GEBAEUDE_WIRTSCHAFT in ressourcen.py anhaengen
+#    (gleicher Index, gleiche Position! Die ersten 12 Einträge duerfen nicht
+#    verschoben werden, damit alte Spielstände lesbar bleiben)
+#
+# 3. Neuen Eintrag in GEBAEUDE_KATEGORIEN hinzufügen (optional),
+    # je nachdem welche Zifferntaste/Kategorie er zugeordnet werden soll.
+#
+# 4. Bild unter bilder/gebaeude/ ablegen (oder Platzhalter-Bild nutzen)
+#
+# 5. Neuen Test unter tests/ starten, danach tests/check.py ausfuehren
+#
+# WICHTIG:
+# - Neue Typen immer HINTEN anhaengen! Umsortieren zerbricht alte Spielstände.
+# - GEBAEUDE_WIRTSCHAFT und GEBAEUDE_TYPEN muessen gleiche Laenge haben.
+# - tests/check.py prueft, dass Anzahl und Bilder übereinstimmen.
+# - Jedes Gebäude braucht ein Bild (oder einen passenden Platzhalter).
+#
+# Beispiel (am Ende der Liste einfügen):
+# {"name": "Park", "bild": "park.png", "farbe": (80, 190, 100),
+#  "kuerzel": "P", "taste": "", "breite": 1, "hoehe": 1},
+#
+# ═════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-HILFE: Neue Gebäude hinzufügen
+# ═════════════════════════════════════════════════════════════════════════════
+#
+# Wenn du ein neues Gebäude hinzufügen willst, lies die Aufgabenbeschreibung
+# in Hausaufgaben/Ferienprojekt_2026.md dir zuerst durch!
+#
+# Vorgehensweise (WICHTIG: Index-Reihenfolge beachten!):
+# 1. Unten an GEBAEUDE_TYPEN Liste anhaengen (Index muss frei sein!)
+#    Format: {"name": "DeinName", "bild": "dein_bild.png", "farbe": (R,G,B),
+#             "kuerzel": "Buchstabe", "taste": "Ziffer", "breite": Spalten,
+#             "hoehe": Zeilen}
+#
+# 2. Passenden Eintrag in GEBAEUDE_WIRTSCHAFT in ressourcen.py anhaengen
+#    (gleicher Index, gleiche Position! Die ersten 12 Einträge duerfen nicht
+#    verschoben werden, damit alte Spielstände lesbar bleiben)
+#
+# 3. Neuen Eintrag in GEBAEUDE_KATEGORIEN hinzufügen (optional),
+#    je nachdem welche Zifferntaste/Kategorie er zugeordnet werden soll.
+#
+# 4. Bild unter bilder/gebaeude/ ablegen (oder Platzhalter-Bild nutzen)
+#
+# 5. Neuen Test unter tests/ starten, danach tests/check.py ausfuehren
+#
+# WICHTIG:
+# - Neue Typen immer HINTEN anhaengen! Umsortieren zerbricht alte Spielstände.
+# - GEBAEUDE_WIRTSCHAFT und GEBAEUDE_TYPEN muessen gleiche Laenge haben.
+# - tests/check.py prueft, dass Anzahl und Bilder übereinstimmen.
+# - Jedes Gebäude braucht ein Bild (oder einen passenden Platzhalter).
+#
+# Beispiel (am Ende der Liste einfügen):
+# {"name": "Park", "bild": "park.png", "farbe": (80, 190, 100),
+#  "kuerzel": "P", "taste": "", "breite": 1, "hoehe": 1},
+#
+# Das Park-Gebaeude wurde bereits als Platzhalter hinzugefuegt - du kannst
+# dein eigenes Bild zeichnen oder den bestehenden verwenden!
 GEBAEUDE_TYPEN = [
     {"name": "Basis", "bild": "basis.png", "farbe": (100, 180, 255), "kuerzel": "B", "taste": "1", "breite": 1, "hoehe": 1},
     {"name": "Reaktor", "bild": "reaktor.png", "farbe": (255, 200, 50), "kuerzel": "R", "taste": "2", "breite": 1, "hoehe": 1},
@@ -446,6 +533,27 @@ def _gebauede_bild_rechteck(gebaeude, typ_index, typ_daten, breite, hoehe,
     return pygame.Rect(links, oben, bild_breite, bild_hoehe)
 
 
+def _regenbogen_bild_anwenden(bild, gebaeude_daten):
+    """Wendet eine Regenbogen-Farbe auf ein Gebäude-Bild an (Easter Egg).
+
+    Die Farbe wechselt über die Zeit und ist leicht abhängig von der
+    Gebäude-Position, sodass benachbarte Gebäude leicht unterschiedliche
+    Farbtöne haben.
+    """
+    zeit = pygame.time.get_ticks() / 400.0
+    pos_faktor = (
+        gebaeude_daten.get("kachel_x", 0) * 0.05 +
+        gebaeude_daten.get("kachel_y", 0) * 0.05
+    )
+    farbton = (zeit + pos_faktor) % 1.0
+    r = int(128 + 127 * math.sin(farbton * 6.283185))
+    g = int(128 + 127 * math.sin((farbton + 0.33) * 6.283185))
+    b = int(128 + 127 * math.sin((farbton + 0.67) * 6.283185))
+    temp_bild = bild.copy()
+    temp_bild.fill((r, g, b, 255), special_flags=pygame.BLEND_RGBA_MULT)
+    return temp_bild
+
+
 def _gebauede_zeichen_einmal(gebaeude, typ_index, typ_daten, breite, hoehe,
                              fuss_x, fuss_y, stapel_index, schrift):
     """Zeichnet EIN Gebaeude in der Iso-Ansicht (Bild oder Quader).
@@ -466,6 +574,11 @@ def _gebauede_zeichen_einmal(gebaeude, typ_index, typ_daten, breite, hoehe,
         else:
             bild = bild_fuer_typ(typ_index, rect.size)
         if bild is not None:
+            # FERIENPROJEKT-EASTER-EGG: Regenbogen-Farbe / Kopfüber-Ansicht
+            if EASTER_EGG_RAINBOW_BUILDINGS:
+                bild = _regenbogen_bild_anwenden(bild, gebaeude)
+            if EASTER_EGG_UPSIDE_DOWN:
+                bild = pygame.transform.flip(bild, False, True)
             _fenster.blit(bild, rect)
             bild_vorhanden = True
         else:
@@ -479,6 +592,11 @@ def _gebauede_zeichen_einmal(gebaeude, typ_index, typ_daten, breite, hoehe,
                                        stapel_index)
         bild = strasse_bild_fuer_verbindungen(
             gebaeude.get("verbindungen", frozenset()), rect.size)
+        # FERIENPROJEKT-EASTER-EGG: Regenbogen-Farbe / Kopfüber-Ansicht
+        if EASTER_EGG_RAINBOW_BUILDINGS:
+            bild = _regenbogen_bild_anwenden(bild, gebaeude)
+        if EASTER_EGG_UPSIDE_DOWN:
+            bild = pygame.transform.flip(bild, False, True)
         _fenster.blit(bild, rect)
     elif bild_fuer_typ(typ_index, (8, 8)) is not None:
         # Normales Gebaeude mit Bild: Billboard auf dem Fusspunkt.
@@ -486,6 +604,11 @@ def _gebauede_zeichen_einmal(gebaeude, typ_index, typ_daten, breite, hoehe,
                                        breite, hoehe, fuss_x, fuss_y,
                                        stapel_index)
         bild = bild_fuer_typ(typ_index, rect.size)
+        # FERIENPROJEKT-EASTER-EGG: Regenbogen-Farbe / Kopfüber-Ansicht
+        if EASTER_EGG_RAINBOW_BUILDINGS:
+            bild = _regenbogen_bild_anwenden(bild, gebaeude)
+        if EASTER_EGG_UPSIDE_DOWN:
+            bild = pygame.transform.flip(bild, False, True)
         _fenster.blit(bild, rect)
         bild_vorhanden = True
     else:

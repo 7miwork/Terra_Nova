@@ -13,6 +13,19 @@ _prestige_bonus_aktiv = False
 SYSTEMAUSFALL_FAKTOR = 0.70    # Systemausfall: 30 Prozent weniger Energie
 BESCHAEDIGT_FAKTOR = 0.20      # Meteoritenschauer: 80 Prozent weniger Produktion
 _energie_stoerung = 0
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-EASTER-EGG: Schnellbau-Modus (kostenloses Bauen)
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# Aktivieren mit True, deaktivieren mit False.
+# Wenn aktiviert, koennen alle Gebäude ohne Ressourcenkosten gebaut werden.
+# Die Freischaltung und maximale Anzahl bleiben weiterhin erhalten.
+#
+EASTER_EGG_FREE_BUILD = False
+#
+# ══════════════════════════════════════════════════════════════════════════════
 # Fortgeschrittener Kurs (Planeten): Produktionsfaktoren des Planeten,
 # auf dem die AKTIVE Kolonie steht. {"eisen": 2.5} auf dem Mars z.B.
 # Wird pro Kolonie mitgespeichert (zustand_exportieren).
@@ -169,10 +182,46 @@ SPEICHER_BASIS = {
     "verteidiger": 100.0, "raumschiffe": 50.0,
 }
 
-# Die Liste bleibt parallel zu GEBAEUDE_TYPEN. Die ersten zwölf Einträge
-# behalten ihre alten Indizes, damit bestehende Tests und Spielstände lesbar bleiben.
+# ═════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-HILFE: Wirtschaft und Ressourcen erweitern
+# ═════════════════════════════════════════════════════════════════════════════
+#
+# Wenn du neue Wirtschaftsdaten hinzufuegen willst, lies die Aufgabenbeschreibung
+# in Hausaufgaben/Ferienprojekt_2026.md dir zuerst durch!
+#
+# WICHTIG: Index-Reihenfolge muss mit GEBAEUDE_TYPEN in gebaeude.py identisch bleiben!
+# Die ersten 12 Einträge duerfen nicht verschoben werden (kompatibilitaet!).
+#
+# Vorgehensweise:
+# 1. Neuen Eintrag an GEBAEUDE_WIRTSCHAFT anhaengen (gleicher Index wie im Gebäude)
+#    Format: {"baukosten": {...}, "produktion": {...}, "verbrauch": {...},
+#             "personalbedarf": N, "max_anzahl": N|None, "freischaltung": {...},
+#             "grosse_anlage": True|False}
+#
+# 2. Wenn neue Ressource: Neuen Eintrag in ressourcen_dict in main.py hinzufuegen
+#    (Startwert festlegen!) und in SPEICHER_BASIS (Limit festlegen)
+#
+# 3. Wenn neue Ressource: GEBAEUDE_ZUFRIEDENHEIT erweitern (gleich viele Einträge
+#    wie in GEBAEUDE_WIRTSCHAFT!) - Wert kann positiv (bessere Stimmung) oder
+#    negativ (Belastung/Umwelt) sein
+#
+# 4. tests/check.py ausfuehren: `python tests/check.py`
+#
+# WICHTIG:
+# - Neue Wirtschaft-Eintraege immer HINTEN anhaengen! Reihenfolge nicht ändern!
+# - GEBAEUDE_ZUFRIEDENHEIT muss genau so viele Einträge haben wie GEBAEUDE_WIRTSCHAFT
+# - tests/check.py prueft die Laengen-Identitaet und Bild-Existenz
+# - Freischaltungen koennen "forschung: technologie-name" oder
+#   "ressource: menge" sein (Liste oder einzelnes Objekt)
+#
+# Beispiel (am Ende der Liste):
+# {"baukosten": {"gold": 50, "energie": 10}, "produktion": {},
+#  "verbrauch": {}, "personalbedarf": 0, "max_anzahl": None,
+#  "freischaltung": None, "grosse_anlage": False},
+#
+# Das Solarreaktor-Gebaeude wurde bereits als Platzhalter hinzugefuegt -
+# du kannst deine eigene Wirtschaftsidee daran anpassen!
 GEBAEUDE_WIRTSCHAFT = [
-    # 0 Basis: kleine Startproduktion ohne Personal und Verbrauch.
     {"baukosten": {}, "produktion": {"gold": 1, "energie": 1, "holz": 1, "stein": 1},
      "verbrauch": {}, "personalbedarf": 0, "max_anzahl": 1, "freischaltung": None, "grosse_anlage": False},
     {"baukosten": {"gold": 20}, "produktion": {"energie": 5}, "verbrauch": {"holz": 2},
@@ -413,6 +462,9 @@ def kann_bauen(ressourcen_dict, liste_gebaeude, typ_index, boden_typ=None):
         boden_anforderung = {2: 1, 3: 1, 4: 2, 13: 1}
         if typ_index in boden_anforderung and boden_typ != boden_anforderung[typ_index]:
             return False
+    # FERIENPROJEKT-EASTER-EGG: Schnellbau-Modus – keine Ressourcenkosten
+    if EASTER_EGG_FREE_BUILD:
+        return True
     return all(_hat_genug(ressourcen_dict, name, menge)
                for name, menge in baukosten_berechnen(typ_index).items())
 

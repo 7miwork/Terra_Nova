@@ -1,0 +1,60 @@
+﻿"""GebÃ¤udetypen, Bildzuordnung, Kategorien und Mehrkachel-Platzierung."""
+
+import os
+
+# Bilderpfade kommen aus pfade.py, nicht aus dem Ort dieses Moduls.
+import pfade
+import pygame
+import iso           # Isometrische Ansicht: Rauten und Sortierung (Schritt 4)
+import forschung
+
+
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# FERIENPROJEKT-HILFE: Neue GebÃ¤ude hinzufÃ¼gen
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+#
+# Wenn du ein neues GebÃ¤ude hinzufÃ¼gen willst, lies die Aufgabenbeschreibung
+# in Hausaufgaben/Ferienprojekt_2026.md dir zuerst durch!
+#
+# Vorgehensweise (WICHTIG: Index-Reihenfolge beachten!):
+# 1. Unten an GEBAEUDE_TYPEN Liste anhaengen (Index muss frei sein!)
+#    Format: {"name": "DeinName", "bild": "dein_bild.png", "farbe": (R,G,B),
+#             "kuerzel": "Buchstabe", "taste": "Ziffer", "breite": Spalten,
+#             "hoehe": Zeilen}
+#
+# 2. Passenden Eintrag in GEBAEUDE_WIRTSCHAFT in ressourcen.py anhaengen
+#    (gleicher Index, gleiche Position! Die ersten 12 EintrÃ¤ge duerfen nicht
+#    verschoben werden, damit alte SpielstÃ¤nde lesbar bleiben)
+#
+# 3. Neuen Eintrag in GEBAEUDE_KATEGORIEN hinzufÃ¼gen (optional),
+    je nachdem welche Zifferntaste/Kategorie er zugeordnet werden soll.
+#
+# 4. Bild unter bilder/gebaeude/ ablegen (oder Platzhalter-Bild nutzen)
+#
+# 5. Neuen Test unter tests/ starten, danach tests/check.py ausfuehren
+#
+# WICHTIG:
+# - Neue Typen immer HINTEN anhaengen! Umsortieren zerbricht alte SpielstÃ¤nde.
+# - GEBAEUDE_WIRTSCHAFT und GEBAEUDE_TYPEN muessen gleiche Laenge haben.
+# - tests/check.py prueft, dass Anzahl und Bilder Ã¼bereinstimmen.
+# - Jedes GebÃ¤ude braucht ein Bild (oder einen passenden Platzhalter).
+#
+# Beispiel (am Ende der Liste einfÃ¼gen):
+# {"name": "Park", "bild": "park.png", "farbe": (80, 190, 100),
+#  "kuerzel": "P", "taste": "", "breite": 1, "hoehe": 1},
+#
+# Das Park-Gebaeude wurde bereits als Platzhalter hinzugefuegt - du kannst
+# dein eigenes Bild zeichnen oder den bestehenden verwenden!
+    {"name": "Basis", "bild": "basis.png", "farbe": (100, 180, 255), "kuerzel": "B", "taste": "1", "breite": 1, "hoehe": 1},
+    {"name": "Reaktor", "bild": "reaktor.png", "farbe": (255, 200, 50), "kuerzel": "R", "taste": "2", "breite": 1, "hoehe": 1},
+    {"name": "Farm", "bild": "farm.png", "farbe": (80, 200, 100), "kuerzel": "F", "taste": "3", "breite": 1, "hoehe": 1},
+    {"name": "Holzfaeller", "bild": "holzfaeller.png", "farbe": (160, 120, 60), "kuerzel": "H", "taste": "4", "breite": 1, "hoehe": 1},
+    {"name": "Steinmetz", "bild": "steinmetz.png", "farbe": (140, 140, 150), "kuerzel": "S", "taste": "5", "breite": 1, "hoehe": 1},
+    {"name": "Marktplatz", "bild": "marktplatz.png", "farbe": (220, 180, 80), "kuerzel": "M", "taste": "6", "breite": 1, "hoehe": 1},
+    {"name": "Wohnhaus", "bild": "wohnhaus.png", "farbe": (180, 120, 200), "kuerzel": "W", "taste": "7", "breite": 1, "hoehe": 1},
+    {"name": "Universitaet", "bild": "universitaet.png", "farbe": (150, 200, 255), "kuerzel": "L", "taste": "8", "breite": 2, "hoehe": 3},
+    {"name": "Mine", "bild": "mine.png", "farbe": (110, 110, 120), "kuerzel": "M", "taste": "9", "breite": 1, "hoehe": 1},
+    {"name": "Strasse", "bild": "strasse.png", "farbe": (90, 90, 95), "kuerzel": "S", "taste": "0", "breite": 1, "hoehe": 1},
+    # StraÃŸe: Das Bild wird dynamisch nach den Verbindungen (N/E/S/W) gewÃ¤hlt.
+    # Siehe STRASSE_VERBINDUNGEN_ZU_BILD und strasse_bild_fuer_verbindungen().
+    {"name": "Fusionsreaktor", "bild": "fusionsreaktor.png", "farbe": (255, 110, 210), "kuerzel": "F", "taste": "G", "breite": 1, "hoehe": 1},

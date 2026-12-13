@@ -106,8 +106,76 @@ import planeten      # Planeten, Rohstoffe, Kartenparameter (Wunschliste)
 import kolonien      # Mehrere Kolonien auf verschiedenen Planeten (Wunschliste)
 import boden         # Bodentexturen und Kartenzeichnung
 
+# ══════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-HILFE: Ideen und Erweiterungspunkte für das Mini-Update
+# ══════════════════════════════════════════════════════════════════════════════════
+#
+# WICHTIG: Lese dir die zugehörige Aufgabenbeschreibung in
+# Hausaufgaben/Ferienprojekt_2026.md durch, bevor du loslegst!
+#
+# Jede Idee ist willkommen - diese Hinweise sind nur Orientierung.
+# Wichtig: Nach jeder Änderung das Spiel starten mit `python main.py`
+# und sicherstellen, dass alles noch funktioniert.
+#
+# 1. NEUES GEbÄUDE HINZUFÜGEN:
+#    - Neue Eintraege immer hinten an die Liste GEBAEUDE_TYPEN in
+#      spielmodule/gebaeude.py anhaengen (Index muss passen!)
+#    - Passenden Eintrag in GEBAEUDE_WIRTSCHAFT in spielmodule/ressourcen.py
+#      einfuegen (gleiches Index-Ordnung beachten!)
+#    - Neue Bilddatei unter bilder/gebaeude/ ablegen
+#    - Eintrag in GEBAEUDE_KATEGORIEN in spielmodule/gebaeude.py (optional)
+#    - Neuen Test unter tests/ starten, danach tests/check.py ausfuehren
+#
+# 2. NEUE RESSOURCE / WIRTSCHAFT:
+#    - Neuen Eintrag in ressourcen_dict in main.py hinzufuegen (Startwert!)
+#    - Produktion/Verbrauch in GEBAEUDE_WIRTSCHAFT ergänzen
+#    - Speicher-Limit in SPEICHER_BASIS ergänzen
+#    - Anzeige im HUD (hud.py) anpassen, falls notwendig
+#
+# 3. NEUE BETEINUNG / STEUERUNG:
+#    - Neue Tastenbelegung in main.py prüfen (S/V/Leertaste sind bereits belegt)
+#    - Neue Eingabefunktionen hinzufuegen und in die Spielschleife einbinden
+#    - Tastenbelegung nicht mit Kamera-Scroll (A/D/W/S) oder Pause konfliktieren!
+#
+# 4. KARTE / TERRAIN:
+#    - Karte generieren in Funktion karte_generieren() (main.py) anpassen
+#    - Neue Bodentypen in boden.py hinzufuegen
+#    - Terrain-Farben in boden.py anpassen
+#
+# 5. TESTEN:
+#    - Immer tests/check.py ausfuehren: `python tests/check.py`
+#    - Spezifische Einzeltests unter tests/test_*.py finden
+#    - Nach Änderungen: `python main.py` starten und visuell prüfen
+#
+# 6. WICHTIGE REGELN:
+#    - Nie main.py direkt importieren (außer als __main__)
+#    - Neue Funktionen exakt gleichen Namen verwenden wie definiert
+#    - Indizes von GEBAEUDE_TYPEN und GEBAEUDE_WIRTSCHAFT immer gleich halten!
+#    - Erste 12 Einträge dürfen nicht verschoben werden (kompatibilität!)
+#
+# Viel Spaß beim Basteln! 🎮✨
 
-# ═════════════════════════════════════════════════════════════════════════════
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FERIENPROJEKT-EASTER-EGG: Versteckte Funktionen für entdeckungsfreudige Schüler
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# Aktivieren mit True, deaktivieren mit False.
+# Wenn deaktiviert, haben diese Flags keinerlei Einfluss auf den Spielablauf.
+# Schüler, die den Code durchstöbern, können diese Funktionen entdecken und
+# ausprobieren!
+#
+# 3. Geheimfarbe für den Hintergrund: Statt schwarzem Weltraum leuchten die
+#    Sterne in bunten Farben und der Hintergrund ändert seine Farbe.
+EASTER_EGG_SECRET_SKY = False
+#
+# 4. Geheime HUD-Meldung: Eine zusätzliche Meldung erscheint im Spiel
+#    (z. B. „Frohe Ferien!“ mit Hinweis auf die Easter Eggs).
+EASTER_EGG_SECRET_MESSAGE = False
+#
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ══════════════════════════════════════════════════════════════════════════════
 # BLOCK: EINSTELLUNGEN (KONSTANTEN)
 # ═════════════════════════════════════════════════════════════════════════════
 # Konstanten sind Werte die sich während des Spiels NICHT ändern.
@@ -567,6 +635,14 @@ def sterne_generieren():
             stern_farbe = (helligkeit, helligkeit - 15, helligkeit - 55)
         else:
             stern_farbe = (helligkeit, helligkeit, helligkeit)
+        # FERIENPROJEKT-EASTER-EGG: Geheimfarbe für den Hintergrund
+        if EASTER_EGG_SECRET_SKY:
+            # Bunte, gesättigte Farben statt Graustufen
+            stern_farbe = (
+                random.randint(0, 255),
+                random.randint(0, 255),
+                random.randint(0, 255),
+            )
         stern = {
             "x": random.randint(0, BILD_BREITE),
             "y": random.randint(0, BILD_HOEHE),
@@ -2303,6 +2379,14 @@ def spielwelt_zeichnen():
                      gebaeude.kategorie_name(_auswahl_kategorie),
                      _auswahl_position,
                      gebaeude.bild_fuer_typ)
+    # FERIENPROJEKT-EASTER-EGG: Geheime HUD-Meldung
+    if EASTER_EGG_SECRET_MESSAGE:
+        _schrift_easter = pygame.font.Font(None, 28)
+        _text = _schrift_easter.render(
+            "Frohe Ferien! Entdecke die Easter Eggs im Code!", True, (255, 215, 0))
+        _text_rect = _text.get_rect(
+            center=(BILD_BREITE // 2, BILD_HOEHE - 40))
+        fenster.blit(_text, _text_rect)
     ziel_zeichnen()
     # Fortgeschrittener Kurs (Gegner): Verteidigungs-Panel rechts und
     # Ergebnis-Banner oben mittig (reine Anzeige, Logik in gegner.py).

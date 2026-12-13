@@ -2,6 +2,15 @@
 
 Alle Änderungen sind nach Datum geordnet.
 
+## 13.12.2026 — Ferienprojekt mit Code-Hilfen vorbereitet
+
+| # | Datum | Was | Datei |
+|---|-------|-----|-------|
+| 1 | 13.12.2026 | Schülerfreundliche Kommentare markieren Modulgrenzen, Gebäude-Erweiterung und passende Prüfungen | `main.py`, `spielmodule/gebaeude.py`, `spielmodule/ressourcen.py`, `tests/check.py` |
+| 2 | 13.12.2026 | Aufgabenblatt verweist auf Code-Hilfen, ohne die freie Projektwahl einzuschränken | `Hausaufgaben/Ferienprojekt_2026.md` |
+| 3 | 13.12.2026 | Handbuch um den Ablauf der morgigen Projektplanung und die Code-Hilfen ergänzt | `Dokumentation/Handbuch Mike.md` |
+| 4 | 13.12.2026 | Easter-Egg-Funktionen eingebaut (Regenbogen-Gebäude, Kopfüber-Ansicht, Geheimfarbe-Hintergrund, geheime HUD-Meldung, Schnellbau-Modus) mit True/False-Flags | `main.py`, `spielmodule/gebaeude.py`, `spielmodule/ressourcen.py` |
+
 ## 08.12.2026 — Ferienprojekt vorbereitet
 
 | # | Datum | Was | Datei |
