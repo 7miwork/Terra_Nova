@@ -26,6 +26,31 @@ ITEM_TYPEN = [
      "breite": 1, "hoehe": 1, "ressource": "forschung", "menge": 10},
     {"name": "Grosser Fels", "bild": "fels.png", "farbe": (100, 100, 110), "kuerzel": "F",
      "breite": 2, "hoehe": 2, "ressource": "stein", "menge": 60},
+    # ═══════════════════════════════════════════════════════════════════════════
+    # FERIENPROJEKT-VORLAGE: Neuer Item-Typ "Alte Ruine" (Julians Idee, vereinfacht)
+    # ═══════════════════════════════════════════════════════════════════════════
+    #
+    # EINFACHSTE VERSION (ohne Echtzeit-Timer, nur Menü-Schritte):
+    # 1. Ruine ist ein Item auf der Karte (wie Goldvorkommen oder Kristall).
+    # 2. Beim Rechtsklick öffnet sich ein Menü mit 3 Erkundungsschritten.
+    # 3. Jeder Schritt kostet Ressourcen + verbraucht einen Tick.
+    # 4. Nach Abschluss: Ruine verschwindet, Forschungspunkte + 1 Tech freigeschaltet.
+    #
+    # So fügst du die Ruine hinzu:
+    # 1. Eintrag hier in ITEM_TYPEN anhängen (am Ende der Liste):
+    #    {"name": "Alte Ruine", "bild": "ruine.png", "farbe": (150, 100, 50),
+    #     "kuerzel": "R", "breite": 1, "hoehe": 1, "ressource": None, "menge": 0},
+    #    (ressource=None, weil die Ruine nicht einfach "abgebaut" wird, sondern erforscht)
+    # 2. Bild unter bilder/items/ ablegen (oder Platzhalter-Farbekreis nutzen).
+    # 3. In main.py beim Rechtsklick: Statt item_abbauen() ein Erkundungs-Menü öffnen.
+    # 4. Erkundungszustand pro Ruine speichern (z. B. item["stufe"] = 0, 1, 2, 3).
+    #
+    # WICHTIG: Die Ruine darf nicht mit item_abbauen() geerntet werden!
+    # Stattdessen braucht main.py eine eigene Logik für die 3 Stufen.
+    #
+    # Beispiel-Eintrag (auskommentiert, damit das Spiel läuft):
+    # {"name": "Alte Ruine", "bild": "ruine.png", "farbe": (150, 100, 50),
+    #  "kuerzel": "R", "breite": 1, "hoehe": 1, "ressource": None, "menge": 0},
 ]
 
 _fenster = None
